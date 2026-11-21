@@ -486,3 +486,9 @@ class ScenarioAdjustment(Base, owned.OwnedMixin):
     target_recurring = relationship("RecurringItem", lazy="joined")
     target_fund = relationship("SinkingFund", lazy="joined")
     target_transaction = relationship("Transaction", lazy="joined")
+
+
+# Tell the dashboard when someone's access to this app changes (shared_python.access_events), so every menu's list of apps follows.
+from shared_python import access_events  # noqa: E402
+
+access_events.install(User)
