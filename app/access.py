@@ -25,7 +25,7 @@ from .database import SessionLocal
 
 # When each person was last here, for the dashboard's stats pages. The session factory is looked up at call time (not captured here) so a test that
 # swaps in its own database swaps this too, and a test can never write to the real one.
-seen = usage.LastSeen(lambda: SessionLocal())
+seen = usage.LastSeen(lambda: SessionLocal(), app="finances")
 
 def account_for(email: str) -> Union[Account, str]:
     """This person's account in the app: administrators always have one (made on first sign-in), anyone else only
