@@ -351,6 +351,7 @@ SPEC = {
     ("POST", "/api/linked-lists/{list_id}/unsettle"): ("admin", lambda a: {}),
     ("GET", "/api/users"): ("admin", lambda a: {}),
     ("GET", "/api/admin/stats"): ("admin", lambda a: {}),
+    ("POST", "/api/feedback"): own(json={"kind": "idea", "body": "hello there"}),  # passed on to the dashboard; sends nothing of the owner's
     ("GET", "/api/users/suggestions"): ("admin", lambda a: {}),
     ("POST", "/api/users"): ("admin", lambda a: {"json": {"email": "friend@example.com"}}),
     ("PATCH", "/api/users/{user_id}"): ("admin", lambda a: {"json": {"status": "removed"}}),

@@ -6,7 +6,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from shared_python import accounts_gate, oidc_login, owned
+from shared_python import accounts_gate, feedback_relay, oidc_login, owned
 
 from . import access, config, crud, schemas
 from .config import SHARED_ASSETS_BASE
@@ -140,6 +140,7 @@ app.include_router(daily.router)
 app.include_router(balance.router)
 app.include_router(users.router)
 app.include_router(stats.router)
+feedback_relay.install(app, "finances")  # Send feedback in the menu, passed on to the dashboard's inbox (behind the accounts gate)
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
 
