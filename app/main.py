@@ -109,21 +109,8 @@ app.get("/settings.html", response_class=HTMLResponse)(_render("settings.html"))
 app.get("/users.html", response_class=HTMLResponse)(_render("users.html"))
 
 
-@app.middleware("http")
-async def no_cache(request: Request, call_next):
-    """Never let the browser (or iOS's aggressive standalone-PWA cache) serve
-    a stale copy of the app - these are private tools, not public
-    sites, so there's no real cost to always fetching fresh. `no-store` (not
-    `no-cache`) is deliberate: `no-cache` still permits caching as long as
-    the cache revalidates first, which a CDN or PWA cache layer isn't
-    obligated to actually do - `no-store` is the only unambiguous "never
-    cache this, anywhere" signal. See static/version.js, which surfaces
-    GIT_SHA in a corner of every page so a deploy landing (vs. a stale
-    cached copy) is something you can actually verify by eye.
-    """
-    response = await call_next(request)
-    response.headers["Cache-Control"] = "no-store"
-    return response
+# Cache-Control for every response: no-store, except a versioned script/stylesheet/image (?v=<hash>), kept for a year - see shared_python/pages.py.
+pages.install_cache_headers(app)
 
 
 app.include_router(people.router)

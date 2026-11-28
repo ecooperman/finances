@@ -904,15 +904,17 @@ function setView(view) {
 }
 
 async function init() {
-  const me = await Global.currentUser();
-  CAN_LINK = !!(me && me.can_use && me.can_use.trips);
-  document.getElementById("sec-trips").classList.toggle("hidden", !CAN_LINK);
-  document.getElementById("sec-linked-lists").classList.toggle("hidden", !CAN_LINK);
-  [PEOPLE, CATEGORIES, FUNDS] = await Promise.all([
+  // Who is signed in and the three lists are independent, so they are asked for at once (not who first, then the rest).
+  let me;
+  [me, PEOPLE, CATEGORIES, FUNDS] = await Promise.all([
+    Global.currentUser(),
     loadPeople(),
     loadCategories(),
     fetchJSON(`${API}/funds`),
   ]);
+  CAN_LINK = !!(me && me.can_use && me.can_use.trips);
+  document.getElementById("sec-trips").classList.toggle("hidden", !CAN_LINK);
+  document.getElementById("sec-linked-lists").classList.toggle("hidden", !CAN_LINK);
 
   [...segEl.children].forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
 
