@@ -149,8 +149,8 @@ class RecurringItem(Base, owned.OwnedMixin):
     # matching weekday counting from the first one in the month.
     week_anchor = Column(Date, nullable=True)
 
-    category_id = Column(Integer, ForeignKey("categories.id", ondelete="SET NULL"), nullable=True)
-    person_id = Column(Integer, ForeignKey("people.id", ondelete="SET NULL"), nullable=True)
+    category_id = Column(Integer, ForeignKey("categories.id", ondelete="SET NULL"), nullable=True, index=True)
+    person_id = Column(Integer, ForeignKey("people.id", ondelete="SET NULL"), nullable=True, index=True)
 
     active = Column(Boolean, nullable=False, default=True)
     # Monthly money-out items only: instead of landing on one day, the
@@ -188,19 +188,19 @@ class Transaction(Base, owned.OwnedMixin):
     )
 
     id = Column(Integer, primary_key=True)
-    date = Column(Date, nullable=False)
+    date = Column(Date, nullable=False, index=True)
     description = Column(String, nullable=False)
     amount_cents = Column(Integer, nullable=False)
     direction = Column(String, nullable=False)  # "in" | "out"
 
-    category_id = Column(Integer, ForeignKey("categories.id", ondelete="SET NULL"), nullable=True)
-    person_id = Column(Integer, ForeignKey("people.id", ondelete="SET NULL"), nullable=True)
+    category_id = Column(Integer, ForeignKey("categories.id", ondelete="SET NULL"), nullable=True, index=True)
+    person_id = Column(Integer, ForeignKey("people.id", ondelete="SET NULL"), nullable=True, index=True)
 
     notes = Column(String, nullable=True)
 
     # Optional: this one-off spend is drawn from a sinking fund. It still
     # counts as real cash flow; it also draws down that fund's balance.
-    fund_id = Column(Integer, ForeignKey("funds.id", ondelete="SET NULL"), nullable=True)
+    fund_id = Column(Integer, ForeignKey("funds.id", ondelete="SET NULL"), nullable=True, index=True)
 
     # Import plumbing - unused by v1 (everything is "manual") but present now
     # so the phase-2 SimpleFIN sync doesn't need a schema migration on these.
