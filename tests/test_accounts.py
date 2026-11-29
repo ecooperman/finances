@@ -763,3 +763,16 @@ def test_suggestions_say_who_uses_the_apps_so_only_an_administrator_gets_them(tw
     fake_apps(tmp_path, monkeypatch, lists=("gifts.db", ["secret-person@example.com"]))
     resp = client_for(BOB).get("/api/users/suggestions")
     assert resp.status_code == 403 and "secret-person" not in resp.text
+
+
+def test_the_users_page_sends_adding_and_removing_to_the_dashboard(production, client_for, monkeypatch):
+    from app import main
+
+    admin = client_for(OWNER)
+    monkeypatch.setattr(main.oidc_login, "dashboard_url", lambda: "https://dashboard.example.org/")
+    html = admin.get("/users.html").text
+    assert 'href="https://dashboard.example.org/users.html"' in html  # the one place people are added, removed and restored
+    assert 'id="add-user"' not in html
+    monkeypatch.setattr(main.oidc_login, "dashboard_url", lambda: None)  # local dev, no front door: no link, page still opens
+    plain = admin.get("/users.html")
+    assert plain.status_code == 200 and "dashboard.example.org" not in plain.text

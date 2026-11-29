@@ -95,9 +95,11 @@ def get_me(request: Request, account=Depends(accounts_gate.current_account)):
 # before the StaticFiles mount below so these take priority over it.
 def _render(name: str):
     def route(request: Request):
-        return templates.TemplateResponse(
-            request, name, {"shared_assets_base": SHARED_ASSETS_BASE}
-        )
+        context = {"shared_assets_base": SHARED_ASSETS_BASE}
+        if name == "users.html":
+            home = oidc_login.dashboard_url()  # None when no front door is configured (local dev): the page then just names the dashboard
+            context["dashboard_users_url"] = home + "users.html" if home else None
+        return templates.TemplateResponse(request, name, context)
 
     return route
 
