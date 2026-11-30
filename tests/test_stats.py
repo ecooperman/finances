@@ -13,7 +13,7 @@ def test_the_stats_count_everyones_things_without_showing_any_of_them(two_people
     accounts = {a["email"]: a for a in body.json()["accounts"]}
     assert set(accounts) == {OWNER, BOB}
     assert sum(accounts[BOB]["counts"].values()) > 0 and sum(accounts[OWNER]["counts"].values()) > 0
-    assert accounts[BOB]["counts"]["categories"] > 0  # every account is made with the default categories
+    assert "categories" not in accounts[BOB]["counts"]  # every account is made with the default categories: that is not use, so it is not counted
     assert SECRET not in body.text and "SECRET-BOB" not in body.text
 
 

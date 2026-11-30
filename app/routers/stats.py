@@ -19,5 +19,4 @@ def stats(db: Session = Depends(get_db)):
             "recurring items": usage.per_user(db, models.RecurringItem.owner_id, models.RecurringItem.created_at),
             "sinking funds": usage.per_user(db, models.SinkingFund.owner_id, models.SinkingFund.created_at),
             "scenarios": usage.per_user(db, models.Scenario.owner_id, models.Scenario.created_at),
-            "categories": usage.per_user(db, models.Category.owner_id),
         })
